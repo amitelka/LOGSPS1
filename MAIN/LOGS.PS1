@@ -173,8 +173,8 @@ function writeSearch  ##
                          $evtx = $providerName | foreach{Get-ChildItem "C:\Windows\System32\winevt\logs\*$_*"} 
  
                 Do{ 
+                    $evv++ 
                     COPY $evtx[$evv].PSPath $tempDir\LOGS\EVTX\
-                       $evv++ 
                   } 
                   Until($evv -eq $evtx.Count) 
  
